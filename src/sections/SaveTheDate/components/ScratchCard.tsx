@@ -47,16 +47,16 @@ export const ScratchCard = () => {
 
     const cx = rect.width / 2;
     const cy = rect.height / 2;
-    const pieces: ConfettiPiece[] = Array.from({ length: 85 }, (_, i) => {
+    const pieces: ConfettiPiece[] = Array.from({ length: 92 }, (_, i) => {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 8.5;
+      const speed = 3 + Math.random() * 9;
       return {
-        x: cx + (Math.random() - 0.5) * 140,
-        y: cy + (Math.random() - 0.5) * 60,
+        x: cx + (Math.random() - 0.5) * 160,
+        y: cy + (Math.random() - 0.5) * 65,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.6,
-        size: 3 + Math.random() * 4,
-        w: 6 + Math.random() * 8,
+        vy: Math.sin(angle) * speed - 2.8,
+        size: 3 + Math.random() * 4.2,
+        w: 6 + Math.random() * 9,
         h: 4 + Math.random() * 5,
         rot: Math.random() * Math.PI * 2,
         vr: (Math.random() - 0.5) * 0.25,
@@ -123,7 +123,7 @@ export const ScratchCard = () => {
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Brushed metallic gold foil gradient
+    // Rich brushed metallic gold foil gradient
     const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
     grad.addColorStop(0, "#b98632");
     grad.addColorStop(0.22, "#fbe7ad");
@@ -144,11 +144,11 @@ export const ScratchCard = () => {
     }
 
     // Gold shimmer speckles
-    ctx.globalAlpha = 0.24;
+    ctx.globalAlpha = 0.25;
     ctx.fillStyle = "#fff9dc";
-    for (let i = 0; i < 65; i++) {
-      const px = ((i * 127) % rect.width);
-      const py = ((i * 73) % rect.height);
+    for (let i = 0; i < 72; i++) {
+      const px = (i * 127) % rect.width;
+      const py = (i * 73) % rect.height;
       ctx.beginPath();
       ctx.arc(px, py, 0.8 + (i % 3) * 0.7, 0, Math.PI * 2);
       ctx.fill();
@@ -163,7 +163,7 @@ export const ScratchCard = () => {
 
     // Corner decorative brackets
     ctx.lineWidth = 2;
-    const b = 18;
+    const b = 20;
     const corners: [number, number, number, number][] = [
       [inset + 6, inset + 6, 1, 1],
       [rect.width - inset - 6, inset + 6, -1, 1],
@@ -178,25 +178,37 @@ export const ScratchCard = () => {
       ctx.stroke();
     }
 
+    // Subtle sacred watermark circle in center
+    ctx.globalAlpha = 0.14;
+    ctx.strokeStyle = "#6e3b1c";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(rect.width / 2, rect.height / 2, Math.min(rect.width, rect.height) * 0.36, 0, Math.PI * 2);
+    ctx.stroke();
+
     // Engraved prompt typography
-    ctx.globalAlpha = 0.92;
+    ctx.globalAlpha = 0.94;
     ctx.fillStyle = "#6e3b1c";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const fontSize = Math.max(20, Math.min(34, rect.width * 0.045));
     ctx.font = `600 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
-    ctx.fillText("Scratch To Reveal", rect.width / 2, rect.height / 2 - fontSize * 0.58);
-    ctx.fillText("Our Wedding Date", rect.width / 2, rect.height / 2 + fontSize * 0.58);
+    ctx.fillText("Scratch To Reveal", rect.width / 2, rect.height / 2 - fontSize * 0.56);
+    ctx.fillText("Our Wedding Date", rect.width / 2, rect.height / 2 + fontSize * 0.56);
 
-    // Small engraved diamond rule above & below
+    // Engraved diamond rule above & below
     ctx.strokeStyle = "#6e3b1c";
     ctx.globalAlpha = 0.55;
     ctx.lineWidth = 1;
-    for (const ry of [rect.height / 2 - fontSize * 1.45, rect.height / 2 + fontSize * 1.45]) {
+    for (const ry of [rect.height / 2 - fontSize * 1.42, rect.height / 2 + fontSize * 1.42]) {
       ctx.beginPath();
       ctx.moveTo(rect.width / 2 - 58, ry);
+      ctx.lineTo(rect.width / 2 - 10, ry);
+      ctx.moveTo(rect.width / 2 + 10, ry);
       ctx.lineTo(rect.width / 2 + 58, ry);
       ctx.stroke();
+      ctx.fillStyle = "#6e3b1c";
+      ctx.fillText("✦", rect.width / 2, ry + 1);
     }
 
     ctx.globalAlpha = 1;
@@ -223,7 +235,7 @@ export const ScratchCard = () => {
         total++;
         if (sample[i] < 128) cleared++;
       }
-      if (total > 0 && cleared / total > 0.36) {
+      if (total > 0 && cleared / total > 0.34) {
         triggerReveal();
       }
     } catch {
@@ -242,7 +254,7 @@ export const ScratchCard = () => {
     ctx.globalCompositeOperation = "destination-out";
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
-    ctx.lineWidth = Math.max(46, rect.width * 0.085);
+    ctx.lineWidth = Math.max(46, rect.width * 0.088);
 
     ctx.beginPath();
     if (lastPosRef.current) {
@@ -283,8 +295,11 @@ export const ScratchCard = () => {
     <div className="im-gold-scratch__card-wrap">
       <canvas ref={confettiRef} className="im-gold-scratch__sparkles" aria-hidden="true" />
 
-      <div className="im-gold-scratch__card">
-        {/* Corner floral sprays & swaying bells on revealed blush face */}
+      <div className={`im-gold-scratch__card ${revealed ? "is-revealed" : ""}`}>
+        {/* Subtle Ganesha watermark on the card interior */}
+        <GaneshaEmblem className="im-gs-watermark" />
+
+        {/* Corner floral sprays & swaying bells tucked inside corners */}
         <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--tl" aria-hidden="true" />
         <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--tr" aria-hidden="true" />
         <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--bl" aria-hidden="true" />

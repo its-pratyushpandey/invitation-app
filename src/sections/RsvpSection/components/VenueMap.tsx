@@ -7,10 +7,15 @@ type VenueKey = "shadi" | "home";
 const createPinIcon = (tooltip: string) =>
   L.divIcon({
     className: "im-pin-wrapper",
-    html: `<div class="im-pin-wrap"><span class="im-pin-tooltip">${tooltip}</span><div class="im-pin-drop"><span></span></div></div>`,
-    iconSize: [148, 60],
-    iconAnchor: [74, 54],
-    popupAnchor: [0, -48],
+    html: `
+      <div class="im-pin-wrap">
+        <span class="im-pin-tooltip">${tooltip}</span>
+        <div class="im-pin-drop"><span></span></div>
+        <div class="im-pin-pulse"></div>
+      </div>`,
+    iconSize: [168, 68],
+    iconAnchor: [84, 58],
+    popupAnchor: [0, -52],
   });
 
 const buildPopupHtml = (venueKey: VenueKey) => {
@@ -36,8 +41,8 @@ const buildPopupHtml = (venueKey: VenueKey) => {
 };
 
 const POPUP_OPTIONS: L.PopupOptions = {
-  maxWidth: 232,
-  minWidth: 196,
+  maxWidth: 238,
+  minWidth: 200,
   autoPan: true,
   keepInView: true,
   autoPanPaddingTopLeft: L.point(16, 16),
@@ -62,7 +67,6 @@ export const VenueMap = () => {
       zoomControl: false,
     });
 
-    // Place zoom controls bottom-right so they NEVER overlap top popups or left pin labels
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -71,13 +75,13 @@ export const VenueMap = () => {
     }).addTo(map);
 
     const shadiMarker = L.marker([weddingData.venues.shadi.lat, weddingData.venues.shadi.lng], {
-      icon: createPinIcon("Shadi Venue"),
+      icon: createPinIcon("Shadi · Tap for details"),
     })
       .addTo(map)
       .bindPopup(buildPopupHtml("shadi"), POPUP_OPTIONS);
 
     const homeMarker = L.marker([weddingData.venues.home.lat, weddingData.venues.home.lng], {
-      icon: createPinIcon("Home Events"),
+      icon: createPinIcon("Home · Tap for details"),
     })
       .addTo(map)
       .bindPopup(buildPopupHtml("home"), POPUP_OPTIONS);
@@ -92,7 +96,7 @@ export const VenueMap = () => {
           [weddingData.venues.shadi.lat, weddingData.venues.shadi.lng],
           [weddingData.venues.home.lat, weddingData.venues.home.lng],
         ],
-        { padding: [54, 54], maxZoom: 14 },
+        { padding: [64, 64], maxZoom: 14 },
       );
     }, 260);
 
@@ -107,7 +111,6 @@ export const VenueMap = () => {
     const map = mapRef.current;
     if (!map || !userSwitchedRef.current) return;
     const venue = weddingData.venues[activeVenue];
-    // Shift map center slightly north so the popup above the pin has plenty of headroom
     map.setView([venue.lat + 0.0085, venue.lng], 14, { animate: true });
     window.setTimeout(() => {
       markersRef.current[activeVenue]?.openPopup();

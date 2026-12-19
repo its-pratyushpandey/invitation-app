@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Check, MessageCircle, X } from "lucide-react";
 import { weddingData } from "@/data/weddingData";
 
@@ -125,10 +126,22 @@ export const RsvpForm = () => {
         : `Namaste! RSVP Confirmation:%0AName: ${encodeURIComponent(saved.name)}%0AAttendance: Unable to attend (sending warm blessings).`;
 
     return (
-      <div className="im-rsvp-success" role="status">
-        <div className="im-rsvp-success-badge" aria-hidden="true">
+      <motion.div
+        className="im-rsvp-success"
+        role="status"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <motion.div
+          className="im-rsvp-success-badge"
+          aria-hidden="true"
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.34, 1.56, 0.64, 1] }}
+        >
           <Check size={32} />
-        </div>
+        </motion.div>
         <h3>Thank You, {saved.name}!</h3>
         <p>
           {saved.attendance === "attending"
@@ -152,13 +165,13 @@ export const RsvpForm = () => {
             Edit your response
           </button>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   return (
     <form className="im-rsvp-form" onSubmit={handleSubmit} noValidate>
-      {/* Attendance choices */}
+      {/* Full-capsule Attendance toggle pills */}
       <div role="group" aria-label="Attendance selection">
         <span className="im-rsvp-label">Will you attend?</span>
         <div className="im-rsvp-choices">
@@ -188,34 +201,43 @@ export const RsvpForm = () => {
         </div>
       </div>
 
-      {/* Conditional Celebrations Grid */}
-      {attendance === "attending" && (
-        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="im-rsvp-label">Which celebration(s) will you join?</legend>
-          <div className="im-rsvp-events-grid">
-            <label className={`im-rsvp-event-pill ${allChecked ? "is-checked" : ""}`}>
-              <input type="checkbox" checked={allChecked} onChange={toggleAllEvents} />
-              All Events
-            </label>
-            {eventNames.map((ev) => {
-              const checked = selectedEvents.includes(ev);
-              return (
-                <label
-                  key={ev}
-                  className={`im-rsvp-event-pill ${checked ? "is-checked" : ""}`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggleEvent(ev)}
-                  />
-                  {ev}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-      )}
+      {/* Smoothly animated conditional Celebrations Grid */}
+      <AnimatePresence initial={false}>
+        {attendance === "attending" && (
+          <motion.fieldset
+            key="celebrations"
+            style={{ border: 0, padding: 0, margin: 0, overflow: "hidden" }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <legend className="im-rsvp-label">Which celebration(s) will you join?</legend>
+            <div className="im-rsvp-events-grid">
+              <label className={`im-rsvp-event-pill ${allChecked ? "is-checked" : ""}`}>
+                <input type="checkbox" checked={allChecked} onChange={toggleAllEvents} />
+                All Events
+              </label>
+              {eventNames.map((ev) => {
+                const checked = selectedEvents.includes(ev);
+                return (
+                  <label
+                    key={ev}
+                    className={`im-rsvp-event-pill ${checked ? "is-checked" : ""}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleEvent(ev)}
+                    />
+                    {ev}
+                  </label>
+                );
+              })}
+            </div>
+          </motion.fieldset>
+        )}
+      </AnimatePresence>
 
       {/* Name Field */}
       <div>
@@ -237,34 +259,41 @@ export const RsvpForm = () => {
       {/* Guest Stepper + Phone Row */}
       <div
         className="im-rsvp-split-row"
-        style={
-          attendance === "declined" ? { gridTemplateColumns: "1fr" } : undefined
-        }
+        style={attendance === "declined" ? { gridTemplateColumns: "1fr" } : undefined}
       >
-        {attendance === "attending" && (
-          <div>
-            <span className="im-rsvp-label">Number of Guests *</span>
-            <div className="im-rsvp-stepper">
-              <button
-                type="button"
-                aria-label="Decrease guests"
-                disabled={guests <= 1}
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
-              >
-                −
-              </button>
-              <output aria-live="polite">{guests}</output>
-              <button
-                type="button"
-                aria-label="Increase guests"
-                disabled={guests >= 20}
-                onClick={() => setGuests((g) => Math.min(20, g + 1))}
-              >
-                +
-              </button>
-            </div>
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {attendance === "attending" && (
+            <motion.div
+              key="guests"
+              initial={{ opacity: 0, width: 0 }}
+              animate={{ opacity: 1, width: "auto" }}
+              exit={{ opacity: 0, width: 0 }}
+              transition={{ duration: 0.28 }}
+              style={{ overflow: "hidden" }}
+            >
+              <span className="im-rsvp-label">Number of Guests *</span>
+              <div className="im-rsvp-stepper">
+                <button
+                  type="button"
+                  aria-label="Decrease guests"
+                  disabled={guests <= 1}
+                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                >
+                  −
+                </button>
+                <output aria-live="polite">{guests}</output>
+                <button
+                  type="button"
+                  aria-label="Increase guests"
+                  disabled={guests >= 20}
+                  onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                >
+                  +
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div>
           <label htmlFor="rsvp-mobile" className="im-rsvp-label">

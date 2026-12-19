@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 export type CoupleCardProps = {
@@ -7,56 +8,104 @@ export type CoupleCardProps = {
   role: string;
   name: string;
   parentDescription: string;
+  delay?: number;
 };
 
-const SunburstMandalaFrame = () => (
+/**
+ * Ornate multi-tier antique gold, diamond, and pearl circular mandala frame
+ * wrapping the couple portrait inside the soft rose damask canvas.
+ */
+const DiamondFloralMandala = () => (
   <svg
     className="im-couple-sunburst"
-    viewBox="0 0 320 320"
+    viewBox="0 0 360 360"
     fill="none"
     aria-hidden="true"
   >
     <defs>
-      <radialGradient id="sun-gold" cx="50%" cy="50%" r="50%">
-        <stop offset="56%" stopColor="#fbe7ad" />
-        <stop offset="76%" stopColor="#d8ad55" />
-        <stop offset="100%" stopColor="#a9792c" />
+      <radialGradient id="mandala-gold-ring" cx="50%" cy="50%" r="50%">
+        <stop offset="58%" stopColor="#fff2c8" />
+        <stop offset="76%" stopColor="#dab058" />
+        <stop offset="100%" stopColor="#9c6c22" />
       </radialGradient>
+      <linearGradient id="mandala-diamond" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#ffffff" />
+        <stop offset="50%" stopColor="#f8f2e4" />
+        <stop offset="100%" stopColor="#d9c6a0" />
+      </linearGradient>
     </defs>
-    {/* 24 scalloped antique gold sunburst petals */}
-    <g transform="translate(160 160)">
-      {Array.from({ length: 24 }, (_, i) => (
-        <g key={i} transform={`rotate(${i * 15})`}>
+
+    <g transform="translate(180 180)">
+      {/* 16 scalloped lotus filigree outer crowns */}
+      {Array.from({ length: 16 }, (_, i) => (
+        <g key={`o-${i}`} transform={`rotate(${i * 22.5})`}>
           <path
-            d="M-11 -110 C-7 -138, 7 -138, 11 -110 C6 -116, -6 -116, -11 -110 Z"
-            fill="url(#sun-gold)"
-            stroke="#9d6d24"
+            d="M-19 -126 C-15 -158, 0 -170, 0 -170 C0 -170, 15 -158, 19 -126 C9 -133, -9 -133, -19 -126 Z"
+            fill="url(#mandala-gold-ring)"
+            stroke="#8f621e"
+            strokeWidth="1.1"
+          />
+          <path
+            d="M-9 -132 C-6 -149, 0 -158, 0 -158 C0 -158, 6 -149, 9 -132 Z"
+            fill="#fff8e6"
+            stroke="#c29340"
             strokeWidth="0.9"
           />
-          <circle cx="0" cy="-126" r="2.8" fill="#fffaf0" stroke="#c9a05a" strokeWidth="0.8" />
-          <circle cx="0" cy="-141" r="2.1" fill="#d8ad55" />
+          <path
+            d="M0 -152 L4 -142 L0 -136 L-4 -142 Z"
+            fill="url(#mandala-diamond)"
+            stroke="#a87c32"
+            strokeWidth="0.6"
+          />
+          <circle cx="0" cy="-167" r="2.6" fill="#fffaf0" stroke="#9e7028" strokeWidth="0.8" />
         </g>
       ))}
-      {/* Inner double pearl rings */}
-      <circle r="110" stroke="#c9a05a" strokeWidth="2.4" fill="none" />
-      <circle r="102" stroke="#fbe7ad" strokeWidth="1.4" fill="none" />
-      {Array.from({ length: 36 }, (_, i) => {
-        const angle = (i * 10 * Math.PI) / 180;
+
+      {/* 16 secondary delicate pearl spikes between crowns */}
+      {Array.from({ length: 16 }, (_, i) => (
+        <g key={`s-${i}`} transform={`rotate(${i * 22.5 + 11.25})`}>
+          <path
+            d="M-8 -126 L0 -148 L8 -126 Z"
+            fill="#d9ad54"
+            stroke="#946622"
+            strokeWidth="0.7"
+          />
+          <circle cx="0" cy="-152" r="2.8" fill="#ffffff" stroke="#b38436" strokeWidth="0.7" />
+        </g>
+      ))}
+
+      {/* Thick antique gold braided halo ring + pearl stud track */}
+      <circle r="127" stroke="#9c6c22" strokeWidth="2.2" fill="none" />
+      <circle r="121" stroke="url(#mandala-gold-ring)" strokeWidth="10" fill="none" />
+      <circle r="115" stroke="#fff6de" strokeWidth="1.6" fill="none" />
+      {Array.from({ length: 48 }, (_, i) => {
+        const angle = (i * 7.5 * Math.PI) / 180;
         return (
           <circle
-            key={i}
-            cx={Math.cos(angle) * 106}
-            cy={Math.sin(angle) * 106}
-            r="2.1"
-            fill="#fff8e8"
-            stroke="#b58636"
-            strokeWidth="0.6"
+            key={`p-${i}`}
+            cx={Math.cos(angle) * 121}
+            cy={Math.sin(angle) * 121}
+            r="2.4"
+            fill={i % 2 === 0 ? "#ffffff" : "#fbe6a8"}
+            stroke="#a8782c"
+            strokeWidth="0.55"
           />
         );
       })}
     </g>
   </svg>
 );
+
+const SPARKLES = [
+  { top: "8%", left: "16%", delay: "0s", size: 6 },
+  { top: "18%", right: "10%", delay: "1.1s", size: 5 },
+  { top: "48%", left: "4%", delay: "1.8s", size: 4 },
+  { top: "62%", right: "6%", delay: "0.7s", size: 6 },
+  { bottom: "16%", left: "12%", delay: "2.3s", size: 5 },
+  { bottom: "8%", right: "18%", delay: "0.4s", size: 7 },
+  { top: "28%", left: "10%", delay: "1.4s", size: 4 },
+  { bottom: "26%", right: "12%", delay: "2.0s", size: 4 },
+];
 
 export const CoupleCard = ({
   variant,
@@ -65,26 +114,84 @@ export const CoupleCard = ({
   role,
   name,
   parentDescription,
-}: CoupleCardProps) => (
-  <motion.article
-    className={`im-couple-card im-couple-card--${variant}`}
-    initial={{ opacity: 0, y: 28 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-    viewport={{ once: true, amount: 0.05 }}
-  >
-    <div className="im-couple-photo-wrap">
-      <div className="im-couple-photo-circle">
-        <img src={imageUrl} alt={imageAlt} loading="lazy" />
+  delay = 0,
+}: CoupleCardProps) => {
+  const cardRef = useRef<HTMLElement>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const check = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15) {
+        setRevealed(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (check()) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setRevealed(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.01, rootMargin: "160px 0px 160px 0px" },
+    );
+    io.observe(el);
+
+    const onScroll = () => {
+      if (check()) {
+        window.removeEventListener("scroll", onScroll);
+        io.disconnect();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <motion.article
+      ref={cardRef}
+      className={`im-couple-card im-couple-card--${variant}`}
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+    >
+      <div className="im-couple-photo-wrap">
+        <div className={`im-couple-photo-circle ${revealed ? "is-revealed" : ""}`}>
+          <img src={imageUrl} alt={imageAlt} loading="eager" />
+        </div>
+        <DiamondFloralMandala />
+        {SPARKLES.map((s, idx) => (
+          <span
+            key={idx}
+            className="im-couple-twinkle"
+            style={{
+              top: s.top,
+              bottom: s.bottom,
+              left: s.left,
+              right: s.right,
+              width: s.size,
+              height: s.size,
+              animationDelay: s.delay,
+            }}
+            aria-hidden="true"
+          />
+        ))}
       </div>
-      <SunburstMandalaFrame />
-      <span className="im-couple-twinkle" style={{ top: 24, left: 48, animationDelay: "0s" }} aria-hidden="true" />
-      <span className="im-couple-twinkle" style={{ top: 64, right: 26, animationDelay: "1.1s" }} aria-hidden="true" />
-      <span className="im-couple-twinkle" style={{ bottom: 38, left: 32, animationDelay: "2s" }} aria-hidden="true" />
-      <span className="im-couple-twinkle" style={{ bottom: 26, right: 62, animationDelay: "0.6s" }} aria-hidden="true" />
-    </div>
-    <p className="im-couple-role">{role}</p>
-    <h3 className="im-couple-name">{name}</h3>
-    <p className="im-couple-parent">{parentDescription}</p>
-  </motion.article>
-);
+      <p className="im-couple-role">{role}</p>
+      <h3 className="im-couple-name">{name}</h3>
+      <p className="im-couple-parent">{parentDescription}</p>
+    </motion.article>
+  );
+};
