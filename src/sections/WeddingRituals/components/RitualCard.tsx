@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Clock, MapPin, Shirt } from "lucide-react";
+import { Calendar, Shirt, Sparkles } from "lucide-react";
 import type { WeddingEvent } from "@/data/weddingData";
 import { GaneshaEmblem } from "@/components/GaneshaEmblem";
 
@@ -88,43 +88,37 @@ export const RitualCard = ({ event, index, forceReveal = false }: RitualCardProp
             <h3 id={headingId} className="im-bl-name">
               {event.name}
             </h3>
+            <p className="im-bl-sanskrit">{event.sanskritTitle}</p>
+
             <div className="im-bl-divider" aria-hidden="true">
               <span />
               ❖
               <span />
             </div>
 
-            <div className="im-bl-meta">
-              <div className="im-bl-meta-row">
-                <Clock aria-hidden="true" />
+            <div className="im-bl-date-pill">
+              <Calendar aria-hidden="true" />
+              <strong>{event.shortDate}</strong>
+            </div>
+
+            <p className="im-bl-significance">{event.significance}</p>
+
+            {event.dressCode && (
+              <div className="im-bl-dress">
+                <small>Dress Code</small>
                 <span>
-                  <strong>{event.shortDate}</strong> · {event.time}
+                  <Shirt aria-hidden="true" />
+                  {event.dressCode}
                 </span>
               </div>
-              <div className="im-bl-meta-row">
-                <MapPin aria-hidden="true" />
-                <span>{event.venue}</span>
-              </div>
-            </div>
+            )}
 
-            <div className="im-bl-dress">
-              <small>Dress Code</small>
-              <span>
-                <Shirt aria-hidden="true" />
-                {event.dressCode}
-              </span>
-            </div>
-
-            {event.note && <p className="im-bl-note">{event.note}</p>}
-
-            <a
-              href={event.googleMapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="im-bl-map-link"
-            >
-              Directions <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
+            {event.blessing && (
+              <p className="im-bl-blessing">
+                <Sparkles aria-hidden="true" />
+                <span>{event.blessing}</span>
+              </p>
+            )}
           </div>
         </div>
       </article>

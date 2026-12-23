@@ -222,6 +222,10 @@ export const Gallery = () => {
         >
           <ChevronRight size={22} />
         </button>
+
+        <p className="im-gallery-swipe-hint" aria-hidden="true">
+          <span>←</span> Swipe to explore memories <span>→</span>
+        </p>
       </motion.div>
 
       {/* Fullscreen Lightbox */}

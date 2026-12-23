@@ -2,34 +2,32 @@
  * ============================================================================
  *  CENTRALIZED WEDDING CONFIGURATION
  * ============================================================================
- *  TO PERSONALIZE THE MISSING NAMES:
- *  Update `bride`, `groom`, `coupleInitials`, `brideParent`, and `groomParent`
- *  below once confirmed. All confirmed dates, timings, venues, notes, and
- *  contact numbers are taken directly from the handwritten wedding itinerary.
+ *  Confirmed Bride, Groom, both sets of parents, auspicious dates, sacred
+ *  Sanatan traditions, and background song configuration.
  */
-
-export interface WeddingVenue {
-  id: "home" | "shadi";
-  label: string;
-  shortTitle: string;
-  address: string;
-  landmark?: string;
-  lat: number;
-  lng: number;
-  googleMapsUrl: string;
-}
 
 export interface WeddingEvent {
   id: string;
   name: string;
+  sanskritTitle: string;
   date: string;
   shortDate: string;
-  time: string;
-  venueId: "home" | "shadi";
-  venue: string;
-  dressCode: string;
-  note?: string;
-  googleMapsUrl: string;
+  significance: string;
+  dressCode?: string;
+  blessing?: string;
+}
+
+export interface SaptapadiVow {
+  step: number;
+  devanagariStep: string;
+  sanskrit: string;
+  title: string;
+  meaning: string;
+}
+
+export interface Mangalashtak {
+  shloka: string;
+  translation: string;
 }
 
 export interface GalleryPhoto {
@@ -40,9 +38,15 @@ export interface GalleryPhoto {
 
 export interface WeddingConfig {
   bride: string;
+  brideFullName: string;
   groom: string;
+  groomFullName: string;
   coupleInitials: string;
   displayCoupleLine: string;
+  brideMother: string;
+  brideFather: string;
+  groomMother: string;
+  groomFather: string;
   dateLabel: string;
   shortDateLabel: string;
   dayOfWeek: string;
@@ -53,6 +57,7 @@ export interface WeddingConfig {
   blessing: string;
   hosts: string;
   familyName: string;
+  groomFamilyName: string;
   invitation: string;
   brideParent: string;
   groomParentPrefix: string;
@@ -64,61 +69,43 @@ export interface WeddingConfig {
   musicAsset: string;
   contacts: { label: string; number: string }[];
   whatsappNumber: string;
-  venues: Record<"home" | "shadi", WeddingVenue>;
-  primaryVenueSummary: string;
+  mangalashtak: Mangalashtak;
+  saptapadiVows: SaptapadiVow[];
   events: WeddingEvent[];
   gallery: GalleryPhoto[];
 }
 
-const homeVenue: WeddingVenue = {
-  id: "home",
-  label: "Home Ceremonies",
-  shortTitle: "Seur Tiwaran, Seur",
-  address: "Seur Tiwaran, Seur Post Office (Yogendra Tiwari)",
-  landmark: "Mariahu, Jaunpur, Uttar Pradesh",
-  lat: 25.5585,
-  lng: 82.589,
-  googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Seur+Post+Office+Mariahu+Jaunpur+Uttar+Pradesh",
-};
-
-const shadiVenue: WeddingVenue = {
-  id: "shadi",
-  label: "Shadi Venue",
-  shortTitle: "Hotel Haripal Palace",
-  address:
-    "Katghar, Near Navodaya Vidyalaya, Mariahu · Hotel Haripal Palace, Near Baba Dhaba, Hanumant Nagar",
-  landmark: "Mariahu, Jaunpur, Uttar Pradesh",
-  lat: 25.5667,
-  lng: 82.6,
-  googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Hotel+Haripal+Palace+Katghar+Navodaya+Vidyalaya+Mariahu+Jaunpur",
-};
-
 export const weddingData: WeddingConfig = {
-  // Update these placeholder labels once exact Bride, Groom & Parents names are confirmed
-  bride: "Bride",
-  groom: "Groom",
-  coupleInitials: "B & G",
-  displayCoupleLine: "Bride & Groom",
+  bride: "Shweta",
+  brideFullName: "Shweta Tiwari",
+  groom: "Raghav",
+  groomFullName: "Raghav Mishra",
+  coupleInitials: "S & R",
+  displayCoupleLine: "Shweta & Raghav",
+
+  brideMother: "Smt. Rekha Kiran Tiwari",
+  brideFather: "Shri Yogendra Tiwari",
+  groomMother: "Smt. Bimla Mishra",
+  groomFather: "Shri Kamla Shankar Mishra",
 
   dateLabel: "29th January 2027",
   shortDateLabel: "29 January 2027",
   dayOfWeek: "Friday",
   dayNumber: "29",
   monthYear: "January 2027",
-  weddingDateIso: "2027-01-29T15:00:00+05:30",
+  weddingDateIso: "2027-01-29T00:00:00+05:30",
 
   mantraTop: "॥ श्री गणेशाय नमः ॥",
   blessing:
     "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ, निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
-  hosts: "Yogendra Tiwari",
+  hosts: "Smt. Rekha Kiran Tiwari & Shri Yogendra Tiwari",
   familyName: "Tiwari Family",
+  groomFamilyName: "Mishra Family",
   invitation:
-    "Cordially request the honour of your gracious presence and blessings at the auspicious wedding celebrations",
-  brideParent: "With the blessings of Yogendra Tiwari & Family",
-  groomParentPrefix: "Hosted with love by",
-  groomParent: "Tiwari Family · Seur Tiwaran, Mariahu",
+    "Cordially invite you to grace the auspicious wedding of their beloved daughter",
+  brideParent: "D/o Smt. Rekha Kiran Tiwari & Shri Yogendra Tiwari",
+  groomParentPrefix: "Beloved Son of",
+  groomParent: "Smt. Bimla Mishra & Shri Kamla Shankar Mishra",
 
   coupleQuote:
     "“Two hearts, one beautiful journey — tied with a sacred thread and a garland of jasmine.”",
@@ -126,75 +113,113 @@ export const weddingData: WeddingConfig = {
 
   brideImage: "/assets/bride.jpg",
   groomImage: "/assets/groom.jpg",
-  musicAsset: "/assets/wedding-music.m4a",
+  musicAsset: "/assets/wedding-music.mp3",
 
-  contacts: [
-    { label: "7906449586", number: "+917906449586" },
-    { label: "8279579175", number: "+918279579175" },
-  ],
+  contacts: [{ label: "7906449586", number: "+917906449586" }],
   whatsappNumber: "917906449586",
 
-  venues: {
-    home: homeVenue,
-    shadi: shadiVenue,
+  mangalashtak: {
+    shloka:
+      "मंगलं भगवान विष्णुः, मंगलं गरुडध्वजः।\nमंगलं पुण्डरीकाक्षः, मंगलाय तनो हरिः॥",
+    translation:
+      "May Lord Vishnu, Lord Ganesha, and Maa Lakshmi shower eternal auspiciousness, peace, and divine grace upon this sacred union.",
   },
-  primaryVenueSummary:
-    "Seur Tiwaran, Seur Post Office (Yogendra Tiwari) · Hotel Haripal Palace, Katghar, Mariahu",
+
+  saptapadiVows: [
+    {
+      step: 1,
+      devanagariStep: "१",
+      sanskrit: "प्रथम पद",
+      title: "Nourishment & Prosperity",
+      meaning:
+        "May we walk together in abundance, sharing nourishment and gratitude in every season of life.",
+    },
+    {
+      step: 2,
+      devanagariStep: "२",
+      sanskrit: "द्वितीय पद",
+      title: "Strength & Vitality",
+      meaning:
+        "May we nurture physical, mental, and spiritual strength to protect and uplift one another.",
+    },
+    {
+      step: 3,
+      devanagariStep: "३",
+      sanskrit: "तृतीय पद",
+      title: "Dharma & Wealth",
+      meaning:
+        "May we uphold righteous living (Dharma) and prosper with grace, honesty, and devotion.",
+    },
+    {
+      step: 4,
+      devanagariStep: "४",
+      sanskrit: "चतुर्थ पद",
+      title: "Harmony & Family Joy",
+      meaning:
+        "May our home radiate warmth, mutual respect, and the timeless love of both families.",
+    },
+    {
+      step: 5,
+      devanagariStep: "५",
+      sanskrit: "पंचम पद",
+      title: "Noble Lineage & Sanskar",
+      meaning:
+        "May we be blessed with noble virtues, compassionate hearts, and enduring Sanatan values.",
+    },
+    {
+      step: 6,
+      devanagariStep: "६",
+      sanskrit: "षष्ठ पद",
+      title: "Health & Companionship",
+      meaning:
+        "May we cherish every joy and weather every tide hand in hand with peace and longevity.",
+    },
+    {
+      step: 7,
+      devanagariStep: "७",
+      sanskrit: "सप्तम पद",
+      title: "Eternal Friendship",
+      meaning:
+        "May we remain lifelong companions and soulmates, united in devotion across every birth.",
+    },
+  ],
 
   events: [
     {
       id: "matmangra-haldi",
       name: "Matmangra & Haldi",
+      sanskritTitle: "मटमंगरा एवं हल्दी",
       date: "27 January 2027",
       shortDate: "27 Jan 2027",
-      time: "3:00 PM – 9:00 PM",
-      venueId: "home",
-      venue: homeVenue.address,
+      significance: "Sacred Earth & Auspicious Turmeric Blessings",
       dressCode: "Yellow & Marigold Festive",
-      googleMapsUrl: homeVenue.googleMapsUrl,
     },
     {
       id: "bhatvaan-mehndi",
       name: "Bhatvaan & Mehndi",
+      sanskritTitle: "भतवान एवं मेहंदी",
       date: "28 January 2027",
       shortDate: "28 Jan 2027",
-      time: "5:00 PM – 8:00 PM",
-      venueId: "home",
-      venue: homeVenue.address,
+      significance: "Devotional Folk Melodies & Sacred Henna",
       dressCode: "Green & Festive Traditional",
-      googleMapsUrl: homeVenue.googleMapsUrl,
     },
     {
       id: "shadi",
       name: "Shadi",
+      sanskritTitle: "शुभ पाणिग्रहण एवं विवाह",
       date: "29 January 2027",
       shortDate: "29 Jan 2027",
-      time: "3:00 PM",
-      venueId: "shadi",
-      venue: shadiVenue.address,
+      significance: "Varmala, Sacred Agni & Saptapadi Vows",
       dressCode: "Royal Traditional / Ethnic Wear",
-      googleMapsUrl: shadiVenue.googleMapsUrl,
-    },
-    {
-      id: "vidai",
-      name: "Vidai",
-      date: "3 February 2027",
-      shortDate: "3 Feb 2027",
-      time: "11:00 AM – 1:00 PM",
-      venueId: "home",
-      venue: homeVenue.address,
-      dressCode: "Traditional / Ethnic Wear",
-      note: "Vidai ka Muhurat sirf 1 bje tak hai",
-      googleMapsUrl: homeVenue.googleMapsUrl,
     },
   ],
 
   gallery: [
     { src: "/assets/gallery-1.jpg", alt: "Varmala garland exchange moment", caption: "Varmala" },
-    { src: "/assets/bride.jpg", alt: "Illustrated portrait of the Bride", caption: "The Bride" },
+    { src: "/assets/bride.jpg", alt: "Illustrated portrait of Shweta Tiwari", caption: "Shweta" },
     { src: "/assets/gallery-2.jpg", alt: "Joyful Haldi ceremony illustration", caption: "Haldi Joy" },
     { src: "/assets/gallery-3.jpg", alt: "Bride admiring ornate Mehndi illustration", caption: "Mehndi" },
-    { src: "/assets/groom.jpg", alt: "Illustrated portrait of the Groom", caption: "The Groom" },
+    { src: "/assets/groom.jpg", alt: "Illustrated portrait of Raghav Mishra", caption: "Raghav" },
     { src: "/assets/mandap-banner.jpg", alt: "Pastel royal floral wedding mandap", caption: "Sacred Mandap" },
   ],
 };

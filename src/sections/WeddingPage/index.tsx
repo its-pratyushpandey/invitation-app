@@ -11,6 +11,8 @@ import { ClosingQuote } from "@/sections/ClosingQuote";
 import { Footer } from "@/sections/Footer";
 import { AudioPlayer } from "@/sections/WeddingPage/components/AudioPlayer";
 import { FallingDecorations } from "@/sections/WeddingPage/components/FallingDecorations";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { MobileQuickNav } from "@/components/MobileQuickNav";
 import { weddingData } from "@/data/weddingData";
 
 export const WeddingPage = () => {
@@ -34,7 +36,7 @@ export const WeddingPage = () => {
     setOpened(true);
     const audio = audioRef.current;
     if (audio && weddingData.musicAsset) {
-      audio.volume = 0.45;
+      audio.volume = 0.55;
       audio
         .play()
         .then(() => setPlaying(true))
@@ -51,7 +53,7 @@ export const WeddingPage = () => {
       return;
     }
     try {
-      audio.volume = 0.45;
+      audio.volume = 0.55;
       await audio.play();
       setPlaying(true);
     } catch {
@@ -65,9 +67,13 @@ export const WeddingPage = () => {
         ref={audioRef}
         src={weddingData.musicAsset}
         loop
-        preload="none"
+        preload="auto"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         hidden
       />
+
+      <ScrollProgressBar />
 
       <Hero opened={opened} onOpen={handleOpen} />
 
@@ -83,6 +89,7 @@ export const WeddingPage = () => {
       <Footer />
 
       {opened && <FallingDecorations />}
+      <MobileQuickNav visible={opened} />
       <AudioPlayer playing={playing} onToggle={toggleMusic} />
     </main>
   );

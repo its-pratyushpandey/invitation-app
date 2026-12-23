@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { weddingData } from "@/data/weddingData";
 import { RealisticRosePetal } from "@/sections/WeddingPage/components/FallingDecorations";
+import { MangalKalashSvg, SacredSwastikaIcon } from "@/components/SanatanMotifs";
 import { RitualCard } from "./components/RitualCard";
 
 const LOCAL_PETALS = [
@@ -18,28 +20,41 @@ const LOCAL_PETALS = [
 
 export const WeddingRituals = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
+  const trackFillRef = useRef<HTMLDivElement>(null);
+  const kalashRef = useRef<HTMLDivElement>(null);
   const lastProgressRef = useRef(0);
   const [progress, setProgress] = useState(0);
   const [scrollingUp, setScrollingUp] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = timelineRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const viewportMid = window.innerHeight * 0.58;
-      const raw = (viewportMid - rect.top) / Math.max(rect.height, 1);
-      const clamped = Math.max(0, Math.min(1, raw));
-      setScrollingUp(clamped < lastProgressRef.current - 0.002);
-      lastProgressRef.current = clamped;
-      setProgress(clamped);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const timeline = timelineRef.current;
+    const fill = trackFillRef.current;
+    const kalash = kalashRef.current;
+    if (!timeline || !fill || !kalash) return;
+
+    const st = ScrollTrigger.create({
+      trigger: timeline,
+      start: "top 62%",
+      end: "bottom 58%",
+      scrub: 0.45,
+      onUpdate: (self) => {
+        const clamped = self.progress;
+        setScrollingUp(clamped < lastProgressRef.current - 0.004);
+        lastProgressRef.current = clamped;
+        setProgress(clamped);
+        gsap.set(fill, { scaleY: clamped });
+        gsap.set(kalash, { top: `calc(${clamped * 100}% - 26px)` });
+      },
+    });
+
+    // Ensure initial sync
+    const init = st.progress;
+    gsap.set(fill, { scaleY: init });
+    gsap.set(kalash, { top: `calc(${init * 100}% - 26px)` });
+    setProgress(init);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      st.kill();
     };
   }, []);
 
@@ -73,25 +88,26 @@ export const WeddingRituals = () => {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, amount: 0.1 }}
         >
+          <p className="im-bl-sanskrit-eyebrow">॥ मांगलिक कार्यक्रम ॥</p>
           <p className="im-eyebrow gold-shimmer-text">Celebrations</p>
           <h2 id="rituals-heading" className="im-title">The Wedding Rituals</h2>
-          <span className="im-bl-flourish" aria-hidden="true">❖</span>
+          <div className="im-bl-flourish" aria-hidden="true">
+            <span className="im-bl-flourish-line" />
+            <SacredSwastikaIcon className="im-bl-flourish-swastika" />
+            <span className="im-bl-flourish-gem">❖</span>
+            <SacredSwastikaIcon className="im-bl-flourish-swastika" />
+            <span className="im-bl-flourish-line" />
+          </div>
         </motion.header>
 
         <div ref={timelineRef} className="im-banana-leaf__timeline">
           <div className="im-banana-leaf__track" aria-hidden="true">
+            <div ref={trackFillRef} className="im-banana-leaf__track-fill" />
             <div
-              className="im-banana-leaf__track-fill"
-              style={{ transform: `scaleY(${progress})` }}
-            />
-            <div
-              className="im-banana-leaf__airplane"
-              style={{
-                top: `calc(${progress * 100}% - 30px)`,
-                transform: `rotate(${scrollingUp ? 180 : 0}deg)`,
-              }}
+              ref={kalashRef}
+              className={`im-banana-leaf__kalash ${scrollingUp ? "is-ascend" : ""}`}
             >
-              <img src="/assets/golden-airplane.jpg" alt="" />
+              <MangalKalashSvg className="im-banana-leaf__kalash-svg" />
             </div>
           </div>
 

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { ArrowUp } from "lucide-react";
 import { weddingData } from "@/data/weddingData";
+import { SacredSwastikaIcon } from "@/components/SanatanMotifs";
 
 const HEARTS = [
   { left: "8%", size: 15, delay: "0s", dur: "7.2s" },
@@ -38,20 +40,23 @@ export const Footer = () => (
       ))}
     </div>
 
-    <motion.div
-      className="im-footer-shrine"
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      viewport={{ once: true, amount: 0.12 }}
-    >
-      <img
-        src="/assets/ganesha-shrine.jpg"
-        alt="Lord Ganesha temple arch blessing"
-        loading="lazy"
-      />
-      <div className="im-footer-shrine-feather" aria-hidden="true" />
-    </motion.div>
+    <div className="im-footer-shrine-wrap">
+      <div className="im-footer-shrine-aura" aria-hidden="true" />
+      <motion.div
+        className="im-footer-shrine"
+        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+      >
+        <img
+          src="/assets/ganesha-3d-shrine.jpg"
+          alt="3D sculpted Lord Ganesha temple arch blessing"
+          loading="lazy"
+        />
+        <div className="im-footer-shrine-feather" aria-hidden="true" />
+      </motion.div>
+    </div>
 
     <h2 className="im-footer-names gold-shimmer-text">
       {weddingData.bride} &amp; {weddingData.groom}
@@ -63,8 +68,29 @@ export const Footer = () => (
       <span />
     </div>
 
-    <p className="im-footer-elders">{weddingData.hosts}</p>
-    <p className="im-footer-elders">{weddingData.familyName}</p>
+    <div className="im-footer-families">
+      <div className="im-footer-family-block">
+        <span className="im-footer-family-tag">Bride&apos;s Family</span>
+        <p className="im-footer-elders">
+          {weddingData.brideMother}
+          <br />
+          <span className="im-footer-family-amp">&amp;</span> {weddingData.brideFather}
+        </p>
+        <p className="im-footer-family-name">{weddingData.familyName}</p>
+      </div>
+
+      <span className="im-footer-family-sep" aria-hidden="true">✦</span>
+
+      <div className="im-footer-family-block">
+        <span className="im-footer-family-tag">Groom&apos;s Family</span>
+        <p className="im-footer-elders">
+          {weddingData.groomMother}
+          <br />
+          <span className="im-footer-family-amp">&amp;</span> {weddingData.groomFather}
+        </p>
+        <p className="im-footer-family-name">{weddingData.groomFamilyName}</p>
+      </div>
+    </div>
 
     <p className="im-footer-contacts">
       Contact –{" "}
@@ -76,14 +102,36 @@ export const Footer = () => (
       ))}
     </p>
 
-    <div className="im-footer-meta">
-      <strong>{weddingData.dateLabel}</strong>
-      <br />
-      {weddingData.primaryVenueSummary}
-      <br />
-      <span style={{ opacity: 0.82 }}>
-        With heartfelt gratitude for your gracious presence and blessings.
-      </span>
-    </div>
+    <motion.div
+      className="im-footer-sanatan"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+    >
+      <div className="im-footer-sanatan-row" aria-hidden="true">
+        <span className="im-footer-sanatan-rule" />
+        <SacredSwastikaIcon className="im-footer-sanatan-swastika" />
+        <span className="im-footer-sanatan-lotus">❀</span>
+        <SacredSwastikaIcon className="im-footer-sanatan-swastika" />
+        <span className="im-footer-sanatan-rule" />
+      </div>
+      <p className="im-footer-sanatan-mantra">
+        ॥ सर्वे भवन्तु सुखिनः · सर्वे सन्तु निरामयाः ॥
+      </p>
+      <p className="im-footer-sanatan-blessing gold-shimmer-light">
+        ॥ शुभं भवतु · कल्याणमस्तु ॥
+      </p>
+    </motion.div>
+
+    <button
+      type="button"
+      className="im-footer-top-btn"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Return to top of invitation"
+    >
+      <span>Return to Top</span>
+      <ArrowUp size={14} strokeWidth={2.3} aria-hidden="true" />
+    </button>
   </footer>
 );

@@ -1,10 +1,11 @@
 const items = [
+  { label: "॥ श्री गणेशाय नमः ॥", href: "#opening" },
   { label: "Shubh Vivah", href: "#opening" },
   { label: "Aashirwad & Blessings", href: "#invitation" },
   { label: "Sacred Union", href: "#couple" },
   { label: "Save The Date", href: "#save-the-date" },
-  { label: "Ceremonies", href: "#rituals" },
-  { label: "Together Forever", href: "#rsvp" },
+  { label: "Vedic Rituals", href: "#rituals" },
+  { label: "Saptapadi & RSVP", href: "#rsvp" },
 ];
 
 export const WeddingMarquee = () => (

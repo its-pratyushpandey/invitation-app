@@ -40,13 +40,23 @@ export const RsvpForm = () => {
       if (!raw) return;
       const parsed = JSON.parse(raw) as SavedRsvp;
       if (parsed?.name) {
-        setSaved(parsed);
-        setAttendance(parsed.attendance);
-        setSelectedEvents(parsed.celebrations);
-        setName(parsed.name);
-        setGuests(parsed.guests || 1);
-        setCountryCode(parsed.countryCode || "+91");
-        setMobile(parsed.mobile || "");
+        const filteredCelebrations = Array.isArray(parsed.celebrations)
+          ? parsed.celebrations.filter((ev) => eventNames.includes(ev))
+          : eventNames;
+        const nextRecord: SavedRsvp = {
+          ...parsed,
+          celebrations:
+            parsed.attendance === "attending" && filteredCelebrations.length === 0
+              ? eventNames
+              : filteredCelebrations,
+        };
+        setSaved(nextRecord);
+        setAttendance(nextRecord.attendance);
+        setSelectedEvents(nextRecord.celebrations);
+        setName(nextRecord.name);
+        setGuests(nextRecord.guests || 1);
+        setCountryCode(nextRecord.countryCode || "+91");
+        setMobile(nextRecord.mobile || "");
         setStatus("success");
       }
     } catch {

@@ -7,7 +7,9 @@ export type CoupleCardProps = {
   imageAlt: string;
   role: string;
   name: string;
-  parentDescription: string;
+  parentsLabel: string;
+  motherName: string;
+  fatherName: string;
   delay?: number;
 };
 
@@ -113,7 +115,9 @@ export const CoupleCard = ({
   imageAlt,
   role,
   name,
-  parentDescription,
+  parentsLabel,
+  motherName,
+  fatherName,
   delay = 0,
 }: CoupleCardProps) => {
   const cardRef = useRef<HTMLElement>(null);
@@ -191,7 +195,15 @@ export const CoupleCard = ({
       </div>
       <p className="im-couple-role">{role}</p>
       <h3 className="im-couple-name">{name}</h3>
-      <p className="im-couple-parent">{parentDescription}</p>
+      <div className="im-couple-parents">
+        <span className="im-couple-parents-rule" aria-hidden="true" />
+        <p className="im-couple-parents-label">{parentsLabel}</p>
+        <p className="im-couple-parents-names">
+          {motherName}
+          <br />
+          <span className="im-couple-parents-amp">&amp;</span> {fatherName}
+        </p>
+      </div>
     </motion.article>
   );
 };

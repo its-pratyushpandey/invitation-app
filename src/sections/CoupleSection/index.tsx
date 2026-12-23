@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { gsap } from "@/lib/gsap";
 import { weddingData } from "@/data/weddingData";
 import { CoupleCard } from "@/sections/CoupleSection/components/CoupleCard";
 
@@ -44,85 +46,128 @@ const CenterLotusIcon = () => (
   </svg>
 );
 
-export const CoupleSection = () => (
-  <section id="couple" className="im-couple-profile" aria-labelledby="couple-heading">
-    <div className="im-couple-profile__inner">
-      {/* Corner blush floral sprays & swaying antique bells */}
-      <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tl" aria-hidden="true" />
-      <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tr" aria-hidden="true" />
-      <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--bl" aria-hidden="true" />
-      <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--br" aria-hidden="true" />
-      <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--left" aria-hidden="true" />
-      <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--right" aria-hidden="true" />
+export const CoupleSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
 
-      <motion.header
-        className="im-section-heading"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        <p className="im-eyebrow gold-shimmer-text">Getting to Know Us</p>
-        <h2 id="couple-heading" className="im-title">Meet The Couple</h2>
-        <motion.div
-          className="im-title-rule"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          viewport={{ once: true, amount: 0.1 }}
-          aria-hidden="true"
-        />
-        <p className="im-subtitle">Two hearts, one beautiful journey together.</p>
-      </motion.header>
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-      <div className="im-couple-profile__grid">
-        <CoupleCard
-          variant="bride"
-          imageUrl={weddingData.brideImage}
-          imageAlt={`Portrait of ${weddingData.bride}`}
-          role="The Bride"
-          name={weddingData.bride}
-          parentDescription={weddingData.brideParent}
-          delay={0}
-        />
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<SVGElement>(".im-couple-sunburst").forEach((mandala, idx) => {
+          gsap.fromTo(
+            mandala,
+            { rotate: idx % 2 === 0 ? -12 : 12 },
+            {
+              rotate: idx % 2 === 0 ? 18 : -18,
+              ease: "none",
+              scrollTrigger: {
+                trigger: section,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.7,
+              },
+            },
+          );
+        });
+      }, section);
+      return () => ctx.revert();
+    });
 
-        <motion.div
-          className="im-couple-connector"
-          aria-hidden="true"
-          initial={{ opacity: 0, y: 18 }}
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="couple"
+      className="im-couple-profile"
+      aria-labelledby="couple-heading"
+    >
+      <div className="im-couple-profile__inner">
+        {/* Corner blush floral sprays & swaying antique bells */}
+        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tl" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tr" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--bl" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--br" aria-hidden="true" />
+        <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--left" aria-hidden="true" />
+        <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--right" aria-hidden="true" />
+
+        <motion.header
+          className="im-section-heading"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.12 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true, amount: 0.1 }}
         >
-          <span className="im-couple-connector-line" />
-          <div className="im-couple-lotus-pulse">
-            <CenterLotusIcon />
-          </div>
-          <span className="im-couple-connector-line" />
-        </motion.div>
+          <p className="im-eyebrow gold-shimmer-text">Getting to Know Us</p>
+          <h2 id="couple-heading" className="im-title">Meet The Couple</h2>
+          <motion.div
+            className="im-title-rule"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.1 }}
+            aria-hidden="true"
+          />
+          <p className="im-subtitle">Two hearts, one beautiful journey together.</p>
+        </motion.header>
 
-        <CoupleCard
-          variant="groom"
-          imageUrl={weddingData.groomImage}
-          imageAlt={`Portrait of ${weddingData.groom}`}
-          role="The Groom"
-          name={weddingData.groom}
-          parentDescription={weddingData.groomParent}
-          delay={0.14}
-        />
+        <div className="im-couple-profile__grid">
+          <CoupleCard
+            variant="bride"
+            imageUrl={weddingData.brideImage}
+            imageAlt={`Portrait of ${weddingData.brideFullName}`}
+            role="The Bride"
+            name={weddingData.brideFullName}
+            parentsLabel="Beloved Daughter of"
+            motherName={weddingData.brideMother}
+            fatherName={weddingData.brideFather}
+            delay={0}
+          />
+
+          <motion.div
+            className="im-couple-connector"
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.12 }}
+            viewport={{ once: true, amount: 0.1 }}
+          >
+            <span className="im-couple-connector-line" />
+            <div className="im-couple-lotus-pulse">
+              <CenterLotusIcon />
+            </div>
+            <span className="im-couple-connector-line" />
+          </motion.div>
+
+          <CoupleCard
+            variant="groom"
+            imageUrl={weddingData.groomImage}
+            imageAlt={`Portrait of ${weddingData.groomFullName}`}
+            role="The Groom"
+            name={weddingData.groomFullName}
+            parentsLabel="Beloved Son of"
+            motherName={weddingData.groomMother}
+            fatherName={weddingData.groomFather}
+            delay={0.14}
+          />
+        </div>
+
+        <motion.p
+          className="im-couple-quote"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.18 }}
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {weddingData.coupleQuote}
+        </motion.p>
       </div>
 
-      <motion.p
-        className="im-couple-quote"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.18 }}
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        {weddingData.coupleQuote}
-      </motion.p>
-    </div>
-
-    <div className="im-toran-strip im-toran-drape" aria-hidden="true" />
-  </section>
-);
+      <div className="im-toran-strip im-toran-drape" aria-hidden="true" />
+    </section>
+  );
+};
