@@ -24,19 +24,23 @@ export const MobileQuickNav = ({ visible }: MobileQuickNavProps) => {
       return;
     }
 
-    const onScroll = () => {
-      const hero = document.getElementById("opening");
-      const threshold = (hero?.offsetHeight || window.innerHeight) * 0.65;
-      setShowBar(window.scrollY > threshold);
-    };
+    const hero = document.getElementById("opening");
+    if (!hero) {
+      setShowBar(true);
+      return;
+    }
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setShowBar(!entry.isIntersecting || entry.intersectionRatio < 0.35);
+      },
+      { threshold: [0, 0.35, 0.5] },
+    );
+
+    io.observe(hero);
+    return () => io.disconnect();
   }, [visible]);
 
   useEffect(() => {

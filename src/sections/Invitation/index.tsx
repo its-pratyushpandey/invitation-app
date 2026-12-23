@@ -51,9 +51,11 @@ export const Invitation = () => {
       <div className="im-wording__wrap">
         <div ref={plaqueRef} className="im-wording__plaque">
           <img
-            src="/assets/invitation-frame.jpg"
+            src="/assets/invitation-frame.webp"
             alt=""
             className="im-wording__frame-img"
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
           />
 

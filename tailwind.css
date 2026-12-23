@@ -60,6 +60,12 @@ textarea {
   font: inherit;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 /* Warm dusty-blush paper canvas matching the uploaded Ganesha shrine tone */
 .invitation-website-main {
   position: relative;
@@ -191,7 +197,7 @@ textarea {
 
 .im-toran-marigold {
   height: 86px;
-  background-image: url("/assets/toran-marigold.jpg");
+  background-image: url("/assets/toran-marigold.webp");
   background-size: auto 100%;
 }
 
@@ -223,7 +229,7 @@ textarea {
 .im-hero-video-nc__ambient {
   position: absolute;
   inset: -40px;
-  background-image: url("/assets/hero-doors-closed.jpg");
+  background-image: url("/assets/hero-doors-closed.webp");
   background-size: cover;
   background-position: center;
   filter: blur(46px) saturate(0.95) brightness(1.06);
@@ -529,7 +535,7 @@ textarea {
   width: 50%;
   height: 100%;
   background-color: #f6e7d4;
-  background-image: url("/assets/hero-doors-closed.jpg");
+  background-image: url("/assets/hero-doors-closed.webp");
   background-size: 200% 100%;
   background-repeat: no-repeat;
   backface-visibility: hidden;
@@ -1187,7 +1193,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center center;
   display: block;
 }
 
@@ -1199,6 +1205,7 @@ textarea {
   object-fit: contain;
   pointer-events: none;
   z-index: 2;
+  will-change: transform;
 }
 
 .im-couple-twinkle {
@@ -1776,22 +1783,18 @@ textarea {
 @keyframes im-gs-flip-top {
   0% {
     transform: rotateX(0deg);
-    filter: brightness(1);
   }
   100% {
     transform: rotateX(-90deg);
-    filter: brightness(0.86);
   }
 }
 
 @keyframes im-gs-flip-bottom {
   0% {
     transform: rotateX(90deg);
-    filter: brightness(0.86);
   }
   100% {
     transform: rotateX(0deg);
-    filter: brightness(1);
   }
 }
 
@@ -1836,6 +1839,8 @@ textarea {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   padding: 16px 12px 46px;
   cursor: grab;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
@@ -1912,11 +1917,11 @@ textarea {
   0%,
   100% {
     opacity: 0.62;
-    filter: brightness(0.85);
+    transform: scale(0.96);
   }
   50% {
     opacity: 1;
-    filter: brightness(1.3);
+    transform: scale(1.06);
   }
 }
 
@@ -2197,6 +2202,7 @@ textarea {
   transform-origin: top center;
   background: linear-gradient(180deg, #f8deb0, #e9b25e 40%, #c99238);
   box-shadow: 0 0 8px rgba(233, 178, 94, 0.6);
+  will-change: transform;
 }
 
 .im-banana-leaf__kalash {
@@ -2217,11 +2223,11 @@ textarea {
   padding: 5px;
   pointer-events: none;
   z-index: 6;
-  transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.4s ease;
+  will-change: transform;
+  transition: box-shadow 0.4s ease;
 }
 
 .im-banana-leaf__kalash.is-ascend {
-  transform: scale(1.06);
   box-shadow:
     0 0 0 6px rgba(233, 178, 94, 0.34),
     0 10px 24px rgba(130, 72, 20, 0.34);
@@ -4150,6 +4156,7 @@ p.im-closing-mantra {
   opacity: 0;
   filter: drop-shadow(0 2px 4px rgba(139, 58, 75, 0.16));
   animation: im-petal-field-fall linear infinite;
+  will-change: transform;
 }
 
 @keyframes im-petal-field-fall {
@@ -4210,46 +4217,46 @@ p.im-closing-mantra {
     padding: 20px 10px 8px;
   }
   .im-wording__inner {
-    width: 50%;
+    width: 52%;
     margin-top: -12%;
   }
   .im-wording__ganesha {
-    width: 26px;
+    width: 28px;
     margin-bottom: 2px;
   }
   .im-wording__shloka {
-    font-size: 6.8px;
+    font-size: 8px;
     margin-bottom: 4px;
-    line-height: 1.34;
-    max-width: 132px;
+    line-height: 1.35;
+    max-width: 152px;
   }
   .im-wording__host {
-    font-size: 8px;
-    line-height: 1.3;
+    font-size: 9px;
+    line-height: 1.32;
   }
   .im-wording__request {
-    font-size: 8.8px;
-    margin: 2px auto 3px;
-    max-width: 158px;
-    line-height: 1.18;
+    font-size: 10px;
+    margin: 3px auto;
+    max-width: 170px;
+    line-height: 1.2;
   }
   .im-wording__names strong {
-    font-size: 18px;
+    font-size: 20px;
   }
   .im-wording__connector {
-    font-size: 17px;
+    font-size: 18px;
   }
   .im-wording__prefix {
-    font-size: 8.5px;
+    font-size: 9.5px;
     margin: 3px 0 1px;
   }
   .im-wording__family {
-    font-size: 7.8px;
-    line-height: 1.3;
+    font-size: 8.8px;
+    line-height: 1.32;
   }
   .im-wording__date-note {
-    font-size: 7.2px;
-    margin-top: 3px;
+    font-size: 8px;
+    margin-top: 4px;
     padding-top: 3px;
   }
 
@@ -4275,14 +4282,14 @@ p.im-closing-mantra {
     display: none;
   }
   .im-couple-bell {
-    width: 52px;
-    top: 8px;
+    width: 44px;
+    top: 4px;
   }
   .im-couple-bell--left {
-    left: 16px;
+    left: 10px;
   }
   .im-couple-bell--right {
-    right: 16px;
+    right: 10px;
   }
   .im-couple-profile__grid {
     grid-template-columns: 1fr;
@@ -4513,10 +4520,31 @@ p.im-closing-mantra {
   .im-rsvp-card {
     padding: 20px 16px;
     border-radius: 24px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 253, 248, 0.98);
   }
   .im-sanatan-card {
     padding: 18px 14px 14px;
     border-radius: 24px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background:
+      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 236, 190, 0.65), transparent 72%),
+      linear-gradient(180deg, rgba(255, 251, 242, 0.98) 0%, rgba(253, 241, 224, 0.98) 100%);
+  }
+  .im-rsvp-input,
+  .im-rsvp-phone-box input,
+  .im-rsvp-phone-box select {
+    font-size: 16px;
+  }
+  .im-petal-field .im-petal:nth-child(even),
+  .im-bl-petals .im-bl-petal:nth-child(even),
+  .im-footer-hearts .im-footer-heart:nth-child(even) {
+    display: none;
+  }
+  .im-petal {
+    filter: none;
   }
   .im-sanatan-title {
     font-size: 23px;
@@ -4588,28 +4616,11 @@ p.im-closing-mantra {
 }
 
 @media (max-width: 480px) {
-  .im-hero-tap-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.im-hero-tap-crest {
-  display: inline-block;
-  padding: 4px 14px;
-  border-radius: 999px;
-  background: rgba(255, 248, 236, 0.88);
-  border: 1px solid rgba(201, 160, 90, 0.65);
-  box-shadow: 0 4px 14px rgba(72, 32, 20, 0.2);
-  font-family: "Noto Serif Devanagari", serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--im-maroon-deep);
-}
-
-.im-hero-tap-pill {
+  .im-hero-video-nc__ambient,
+  .im-hero-video-nc__ambient-tint {
+    display: none;
+  }
+  .im-hero-tap-pill {
     padding: 15px 34px;
     font-size: 21px;
   }
@@ -4620,6 +4631,24 @@ p.im-closing-mantra {
   .im-saptapadi-nav-btn {
     padding: 7px 12px;
     font-size: 11.5px;
+  }
+}
+
+@media (max-width: 390px) {
+  .im-couple-photo-wrap {
+    width: 268px;
+    height: 268px;
+  }
+  .im-couple-photo-circle {
+    width: 174px;
+    height: 174px;
+  }
+  .im-wording__shloka {
+    font-size: 7.4px;
+    max-width: 140px;
+  }
+  .im-wording__names strong {
+    font-size: 18.5px;
   }
 }
 

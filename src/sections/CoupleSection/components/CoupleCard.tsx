@@ -17,86 +17,90 @@ export type CoupleCardProps = {
  * Ornate multi-tier antique gold, diamond, and pearl circular mandala frame
  * wrapping the couple portrait inside the soft rose damask canvas.
  */
-const DiamondFloralMandala = () => (
-  <svg
-    className="im-couple-sunburst"
-    viewBox="0 0 360 360"
-    fill="none"
-    aria-hidden="true"
-  >
-    <defs>
-      <radialGradient id="mandala-gold-ring" cx="50%" cy="50%" r="50%">
-        <stop offset="58%" stopColor="#fff2c8" />
-        <stop offset="76%" stopColor="#dab058" />
-        <stop offset="100%" stopColor="#9c6c22" />
-      </radialGradient>
-      <linearGradient id="mandala-diamond" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#ffffff" />
-        <stop offset="50%" stopColor="#f8f2e4" />
-        <stop offset="100%" stopColor="#d9c6a0" />
-      </linearGradient>
-    </defs>
+const DiamondFloralMandala = ({ variant }: { variant: "bride" | "groom" }) => {
+  const goldId = `mandala-gold-ring-${variant}`;
+  const diamondId = `mandala-diamond-${variant}`;
+  return (
+    <svg
+      className="im-couple-sunburst"
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={goldId} cx="50%" cy="50%" r="50%">
+          <stop offset="58%" stopColor="#fff2c8" />
+          <stop offset="76%" stopColor="#dab058" />
+          <stop offset="100%" stopColor="#9c6c22" />
+        </radialGradient>
+        <linearGradient id={diamondId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="50%" stopColor="#f8f2e4" />
+          <stop offset="100%" stopColor="#d9c6a0" />
+        </linearGradient>
+      </defs>
 
-    <g transform="translate(180 180)">
-      {/* 16 scalloped lotus filigree outer crowns */}
-      {Array.from({ length: 16 }, (_, i) => (
-        <g key={`o-${i}`} transform={`rotate(${i * 22.5})`}>
-          <path
-            d="M-19 -126 C-15 -158, 0 -170, 0 -170 C0 -170, 15 -158, 19 -126 C9 -133, -9 -133, -19 -126 Z"
-            fill="url(#mandala-gold-ring)"
-            stroke="#8f621e"
-            strokeWidth="1.1"
-          />
-          <path
-            d="M-9 -132 C-6 -149, 0 -158, 0 -158 C0 -158, 6 -149, 9 -132 Z"
-            fill="#fff8e6"
-            stroke="#c29340"
-            strokeWidth="0.9"
-          />
-          <path
-            d="M0 -152 L4 -142 L0 -136 L-4 -142 Z"
-            fill="url(#mandala-diamond)"
-            stroke="#a87c32"
-            strokeWidth="0.6"
-          />
-          <circle cx="0" cy="-167" r="2.6" fill="#fffaf0" stroke="#9e7028" strokeWidth="0.8" />
-        </g>
-      ))}
+      <g transform="translate(180 180)">
+        {/* 16 scalloped lotus filigree outer crowns */}
+        {Array.from({ length: 16 }, (_, i) => (
+          <g key={`o-${i}`} transform={`rotate(${i * 22.5})`}>
+            <path
+              d="M-19 -126 C-15 -158, 0 -170, 0 -170 C0 -170, 15 -158, 19 -126 C9 -133, -9 -133, -19 -126 Z"
+              fill={`url(#${goldId})`}
+              stroke="#8f621e"
+              strokeWidth="1.1"
+            />
+            <path
+              d="M-9 -132 C-6 -149, 0 -158, 0 -158 C0 -158, 6 -149, 9 -132 Z"
+              fill="#fff8e6"
+              stroke="#c29340"
+              strokeWidth="0.9"
+            />
+            <path
+              d="M0 -152 L4 -142 L0 -136 L-4 -142 Z"
+              fill={`url(#${diamondId})`}
+              stroke="#a87c32"
+              strokeWidth="0.6"
+            />
+            <circle cx="0" cy="-167" r="2.6" fill="#fffaf0" stroke="#9e7028" strokeWidth="0.8" />
+          </g>
+        ))}
 
-      {/* 16 secondary delicate pearl spikes between crowns */}
-      {Array.from({ length: 16 }, (_, i) => (
-        <g key={`s-${i}`} transform={`rotate(${i * 22.5 + 11.25})`}>
-          <path
-            d="M-8 -126 L0 -148 L8 -126 Z"
-            fill="#d9ad54"
-            stroke="#946622"
-            strokeWidth="0.7"
-          />
-          <circle cx="0" cy="-152" r="2.8" fill="#ffffff" stroke="#b38436" strokeWidth="0.7" />
-        </g>
-      ))}
+        {/* 16 secondary delicate pearl spikes between crowns */}
+        {Array.from({ length: 16 }, (_, i) => (
+          <g key={`s-${i}`} transform={`rotate(${i * 22.5 + 11.25})`}>
+            <path
+              d="M-8 -126 L0 -148 L8 -126 Z"
+              fill="#d9ad54"
+              stroke="#946622"
+              strokeWidth="0.7"
+            />
+            <circle cx="0" cy="-152" r="2.8" fill="#ffffff" stroke="#b38436" strokeWidth="0.7" />
+          </g>
+        ))}
 
-      {/* Thick antique gold braided halo ring + pearl stud track */}
-      <circle r="127" stroke="#9c6c22" strokeWidth="2.2" fill="none" />
-      <circle r="121" stroke="url(#mandala-gold-ring)" strokeWidth="10" fill="none" />
-      <circle r="115" stroke="#fff6de" strokeWidth="1.6" fill="none" />
-      {Array.from({ length: 48 }, (_, i) => {
-        const angle = (i * 7.5 * Math.PI) / 180;
-        return (
-          <circle
-            key={`p-${i}`}
-            cx={Math.cos(angle) * 121}
-            cy={Math.sin(angle) * 121}
-            r="2.4"
-            fill={i % 2 === 0 ? "#ffffff" : "#fbe6a8"}
-            stroke="#a8782c"
-            strokeWidth="0.55"
-          />
-        );
-      })}
-    </g>
-  </svg>
-);
+        {/* Thick antique gold braided halo ring + pearl stud track */}
+        <circle r="127" stroke="#9c6c22" strokeWidth="2.2" fill="none" />
+        <circle r="121" stroke={`url(#${goldId})`} strokeWidth="10" fill="none" />
+        <circle r="115" stroke="#fff6de" strokeWidth="1.6" fill="none" />
+        {Array.from({ length: 48 }, (_, i) => {
+          const angle = (i * 7.5 * Math.PI) / 180;
+          return (
+            <circle
+              key={`p-${i}`}
+              cx={Math.cos(angle) * 121}
+              cy={Math.sin(angle) * 121}
+              r="2.4"
+              fill={i % 2 === 0 ? "#ffffff" : "#fbe6a8"}
+              stroke="#a8782c"
+              strokeWidth="0.55"
+            />
+          );
+        })}
+      </g>
+    </svg>
+  );
+};
 
 const SPARKLES = [
   { top: "8%", left: "16%", delay: "0s", size: 6 },
@@ -145,20 +149,12 @@ export const CoupleCard = ({
           io.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: "160px 0px 160px 0px" },
+      { threshold: 0.01, rootMargin: "180px 0px" },
     );
     io.observe(el);
 
-    const onScroll = () => {
-      if (check()) {
-        window.removeEventListener("scroll", onScroll);
-        io.disconnect();
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -173,9 +169,9 @@ export const CoupleCard = ({
     >
       <div className="im-couple-photo-wrap">
         <div className={`im-couple-photo-circle ${revealed ? "is-revealed" : ""}`}>
-          <img src={imageUrl} alt={imageAlt} loading="eager" />
+          <img src={imageUrl} alt={imageAlt} loading="eager" decoding="async" />
         </div>
-        <DiamondFloralMandala />
+        <DiamondFloralMandala variant={variant} />
         {SPARKLES.map((s, idx) => (
           <span
             key={idx}

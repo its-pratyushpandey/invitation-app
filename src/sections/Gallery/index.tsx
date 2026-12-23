@@ -198,13 +198,15 @@ export const Gallery = () => {
                   aria-label={`View full-size photograph: ${item.alt}`}
                 >
                   <div className="im-polaroid-photo">
-                    <img src={item.src} alt={item.alt} loading="lazy" draggable={false} />
+                    <img src={item.src} alt={item.alt} loading="lazy" decoding="async" draggable={false} />
                   </div>
                   <span className="im-polaroid-caption">{item.caption ?? ""}</span>
                   <img
-                    src="/assets/polaroid-ornament.jpg"
+                    src="/assets/polaroid-ornament.webp"
                     alt=""
                     className="im-polaroid-sticker"
+                    loading="lazy"
+                    decoding="async"
                     aria-hidden="true"
                   />
                 </button>

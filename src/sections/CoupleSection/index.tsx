@@ -88,12 +88,12 @@ export const CoupleSection = () => {
     >
       <div className="im-couple-profile__inner">
         {/* Corner blush floral sprays & swaying antique bells */}
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tl" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--tr" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--bl" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-couple-corner im-couple-corner--br" aria-hidden="true" />
-        <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--left" aria-hidden="true" />
-        <img src="/assets/hanging-bell.jpg" alt="" className="im-couple-bell im-couple-bell--right" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-couple-corner im-couple-corner--tl" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-couple-corner im-couple-corner--tr" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-couple-corner im-couple-corner--bl" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-couple-corner im-couple-corner--br" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/hanging-bell.webp" alt="" className="im-couple-bell im-couple-bell--left" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/hanging-bell.webp" alt="" className="im-couple-bell im-couple-bell--right" loading="lazy" decoding="async" aria-hidden="true" />
 
         <motion.header
           className="im-section-heading"

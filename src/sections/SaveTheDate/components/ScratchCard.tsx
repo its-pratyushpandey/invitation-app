@@ -32,6 +32,7 @@ export const ScratchCard = () => {
   const revealedRef = useRef(false);
   const movesCountRef = useRef(0);
   const lastPosRef = useRef<{ x: number; y: number } | null>(null);
+  const lastWidthRef = useRef(0);
   const [revealed, setRevealed] = useState(false);
 
   const fireConfetti = useCallback(() => {
@@ -116,10 +117,11 @@ export const ScratchCard = () => {
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    lastWidthRef.current = Math.round(rect.width);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -216,14 +218,21 @@ export const ScratchCard = () => {
 
   useEffect(() => {
     drawFoil();
-    const onResize = () => drawFoil();
-    window.addEventListener("resize", onResize);
+    const onResize = () => {
+      const canvas = foilRef.current;
+      if (!canvas) return;
+      const w = Math.round(canvas.getBoundingClientRect().width);
+      if (w > 0 && w !== lastWidthRef.current) {
+        drawFoil();
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
   }, [drawFoil]);
 
   const checkScratchProgress = () => {
     const canvas = foilRef.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { willReadFrequently: true });
     if (!canvas || !ctx || revealedRef.current) return;
     try {
       const { width, height } = canvas;
@@ -245,7 +254,7 @@ export const ScratchCard = () => {
 
   const eraseAt = (clientX: number, clientY: number) => {
     const canvas = foilRef.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { willReadFrequently: true });
     if (!canvas || !ctx || revealedRef.current) return;
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -300,12 +309,12 @@ export const ScratchCard = () => {
         <GaneshaEmblem className="im-gs-watermark" />
 
         {/* Corner floral sprays & swaying bells tucked inside corners */}
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--tl" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--tr" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--bl" aria-hidden="true" />
-        <img src="/assets/blush-floral-corner.jpg" alt="" className="im-gs-corner im-gs-corner--br" aria-hidden="true" />
-        <img src="/assets/hanging-bell.jpg" alt="" className="im-gs-bell im-gs-bell--left" aria-hidden="true" />
-        <img src="/assets/hanging-bell.jpg" alt="" className="im-gs-bell im-gs-bell--right" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-gs-corner im-gs-corner--tl" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-gs-corner im-gs-corner--tr" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-gs-corner im-gs-corner--bl" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/blush-floral-corner.webp" alt="" className="im-gs-corner im-gs-corner--br" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/hanging-bell.webp" alt="" className="im-gs-bell im-gs-bell--left" loading="lazy" decoding="async" aria-hidden="true" />
+        <img src="/assets/hanging-bell.webp" alt="" className="im-gs-bell im-gs-bell--right" loading="lazy" decoding="async" aria-hidden="true" />
 
         <div className="im-gold-scratch__revealed" aria-hidden={!revealed}>
           <div className="im-gs-rule-row">

@@ -111,8 +111,8 @@ export const weddingData: WeddingConfig = {
     "“Two hearts, one beautiful journey — tied with a sacred thread and a garland of jasmine.”",
   closingQuote: "“Two souls, one heart, one beautiful journey.”",
 
-  brideImage: "/assets/bride.jpg",
-  groomImage: "/assets/groom.jpg",
+  brideImage: "/assets/couple-bride.webp",
+  groomImage: "/assets/couple-groom.webp",
   musicAsset: "/assets/wedding-music.mp3",
 
   contacts: [{ label: "7906449586", number: "+917906449586" }],
@@ -215,11 +215,11 @@ export const weddingData: WeddingConfig = {
   ],
 
   gallery: [
-    { src: "/assets/gallery-1.jpg", alt: "Varmala garland exchange moment", caption: "Varmala" },
-    { src: "/assets/bride.jpg", alt: "Illustrated portrait of Shweta Tiwari", caption: "Shweta" },
-    { src: "/assets/gallery-2.jpg", alt: "Joyful Haldi ceremony illustration", caption: "Haldi Joy" },
-    { src: "/assets/gallery-3.jpg", alt: "Bride admiring ornate Mehndi illustration", caption: "Mehndi" },
-    { src: "/assets/groom.jpg", alt: "Illustrated portrait of Raghav Mishra", caption: "Raghav" },
-    { src: "/assets/mandap-banner.jpg", alt: "Pastel royal floral wedding mandap", caption: "Sacred Mandap" },
+    { src: "/assets/gallery-1.webp", alt: "Varmala garland exchange moment", caption: "Varmala" },
+    { src: "/assets/bride.webp", alt: "Illustrated portrait of Shweta Tiwari", caption: "Shweta" },
+    { src: "/assets/gallery-2.webp", alt: "Joyful Haldi ceremony illustration", caption: "Haldi Joy" },
+    { src: "/assets/gallery-3.webp", alt: "Bride admiring ornate Mehndi illustration", caption: "Mehndi" },
+    { src: "/assets/groom.webp", alt: "Illustrated portrait of Raghav Mishra", caption: "Raghav" },
+    { src: "/assets/mandap-banner.webp", alt: "Pastel royal floral wedding mandap", caption: "Sacred Mandap" },
   ],
 };

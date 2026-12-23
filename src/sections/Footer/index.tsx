@@ -50,9 +50,10 @@ export const Footer = () => (
         viewport={{ once: true, amount: 0.12 }}
       >
         <img
-          src="/assets/ganesha-3d-shrine.jpg"
+          src="/assets/ganesha-3d-shrine.webp"
           alt="3D sculpted Lord Ganesha temple arch blessing"
           loading="lazy"
+          decoding="async"
         />
         <div className="im-footer-shrine-feather" aria-hidden="true" />
       </motion.div>

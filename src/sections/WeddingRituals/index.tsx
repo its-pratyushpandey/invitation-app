@@ -23,8 +23,9 @@ export const WeddingRituals = () => {
   const trackFillRef = useRef<HTMLDivElement>(null);
   const kalashRef = useRef<HTMLDivElement>(null);
   const lastProgressRef = useRef(0);
-  const [progress, setProgress] = useState(0);
-  const [scrollingUp, setScrollingUp] = useState(false);
+  const lastAscendRef = useRef(false);
+  const [activeStep, setActiveStep] = useState(-1);
+  const [revealStep, setRevealStep] = useState(-1);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -32,26 +33,40 @@ export const WeddingRituals = () => {
     const kalash = kalashRef.current;
     if (!timeline || !fill || !kalash) return;
 
+    const total = weddingData.events.length;
+
+    const syncProgress = (clamped: number) => {
+      const ascending = clamped < lastProgressRef.current - 0.004;
+      if (ascending !== lastAscendRef.current) {
+        lastAscendRef.current = ascending;
+        kalash.classList.toggle("is-ascend", ascending);
+      }
+      lastProgressRef.current = clamped;
+
+      const travelHeight = timeline.offsetHeight;
+      gsap.set(fill, { scaleY: clamped });
+      gsap.set(kalash, { y: clamped * travelHeight - 26 });
+
+      let nextActive = -1;
+      let nextReveal = -1;
+      for (let i = 0; i < total; i++) {
+        if (clamped >= (i + 0.35) / total - 0.08) nextActive = i;
+        if (clamped >= i / total - 0.18) nextReveal = i;
+      }
+      setActiveStep((prev) => (prev === nextActive ? prev : nextActive));
+      setRevealStep((prev) => (prev === nextReveal ? prev : nextReveal));
+    };
+
     const st = ScrollTrigger.create({
       trigger: timeline,
       start: "top 62%",
       end: "bottom 58%",
       scrub: 0.45,
-      onUpdate: (self) => {
-        const clamped = self.progress;
-        setScrollingUp(clamped < lastProgressRef.current - 0.004);
-        lastProgressRef.current = clamped;
-        setProgress(clamped);
-        gsap.set(fill, { scaleY: clamped });
-        gsap.set(kalash, { top: `calc(${clamped * 100}% - 26px)` });
-      },
+      onUpdate: (self) => syncProgress(self.progress),
     });
 
     // Ensure initial sync
-    const init = st.progress;
-    gsap.set(fill, { scaleY: init });
-    gsap.set(kalash, { top: `calc(${init * 100}% - 26px)` });
-    setProgress(init);
+    syncProgress(st.progress);
 
     return () => {
       st.kill();
@@ -105,17 +120,16 @@ export const WeddingRituals = () => {
             <div ref={trackFillRef} className="im-banana-leaf__track-fill" />
             <div
               ref={kalashRef}
-              className={`im-banana-leaf__kalash ${scrollingUp ? "is-ascend" : ""}`}
+              className="im-banana-leaf__kalash"
             >
               <MangalKalashSvg className="im-banana-leaf__kalash-svg" />
             </div>
           </div>
 
           {weddingData.events.map((event, idx) => {
-            const nodeThreshold = (idx + 0.35) / weddingData.events.length;
-            const passed = progress >= nodeThreshold - 0.08;
+            const passed = idx <= activeStep;
             // Safety guarantee: force-reveal any card once timeline progress reaches near it
-            const forceReveal = progress >= idx / weddingData.events.length - 0.18;
+            const forceReveal = idx <= revealStep;
             return (
               <div key={event.id} className="im-banana-leaf__event">
                 <span

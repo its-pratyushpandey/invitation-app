@@ -71,7 +71,7 @@ export const RsvpSection = () => {
       <div className="im-rsvp-stage">
         {/* Panoramic pastel floral mandap framing behind the top & sides of both cards */}
         <div className="im-rsvp-backdrop" aria-hidden="true">
-          <img ref={backdropImgRef} src="/assets/mandap-banner.jpg" alt="" loading="lazy" />
+          <img ref={backdropImgRef} src="/assets/mandap-banner.webp" alt="" loading="lazy" decoding="async" />
         </div>
 
         <div className="im-rsvp-grid">

@@ -67,7 +67,7 @@ export const WeddingPage = () => {
         ref={audioRef}
         src={weddingData.musicAsset}
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         hidden

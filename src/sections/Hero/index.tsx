@@ -41,9 +41,14 @@ export const Hero = ({ opened, onOpen }: HeroProps) => {
       {
         motion: "(prefers-reduced-motion: no-preference)",
         reduced: "(prefers-reduced-motion: reduce)",
+        isMobile: "(max-width: 767px)",
       },
       (context) => {
-        const { reduced } = context.conditions as { motion: boolean; reduced: boolean };
+        const { reduced, isMobile } = context.conditions as {
+          motion: boolean;
+          reduced: boolean;
+          isMobile: boolean;
+        };
         const ctx = gsap.context(() => {
           if (reduced) {
             gsap.set([leftDoorRef.current, rightDoorRef.current], { opacity: 0, pointerEvents: "none" });
@@ -116,8 +121,12 @@ export const Hero = ({ opened, onOpen }: HeroProps) => {
             )
             .fromTo(
               ".im-hero-anim-bride",
-              { opacity: 0, y: 28, filter: "blur(10px)" },
-              { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.05, ease: "power3.out" },
+              isMobile
+                ? { opacity: 0, y: 24, scale: 0.96 }
+                : { opacity: 0, y: 28, filter: "blur(10px)" },
+              isMobile
+                ? { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }
+                : { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.05, ease: "power3.out" },
               1.05,
             )
             .fromTo(
@@ -128,8 +137,12 @@ export const Hero = ({ opened, onOpen }: HeroProps) => {
             )
             .fromTo(
               ".im-hero-anim-groom",
-              { opacity: 0, y: 28, filter: "blur(10px)" },
-              { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.05, ease: "power3.out" },
+              isMobile
+                ? { opacity: 0, y: 24, scale: 0.96 }
+                : { opacity: 0, y: 28, filter: "blur(10px)" },
+              isMobile
+                ? { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }
+                : { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.05, ease: "power3.out" },
               1.52,
             )
             .fromTo(
@@ -200,15 +213,17 @@ export const Hero = ({ opened, onOpen }: HeroProps) => {
 
         {/* Compact top-corner swaying brass temple bells visible on mobile too */}
         <img
-          src="/assets/hanging-bell.jpg"
+          src="/assets/hanging-bell.webp"
           alt=""
           className="im-hero-mini-bell im-hero-mini-bell--left"
+          decoding="async"
           aria-hidden="true"
         />
         <img
-          src="/assets/hanging-bell.jpg"
+          src="/assets/hanging-bell.webp"
           alt=""
           className="im-hero-mini-bell im-hero-mini-bell--right"
+          decoding="async"
           aria-hidden="true"
         />
 
@@ -217,9 +232,11 @@ export const Hero = ({ opened, onOpen }: HeroProps) => {
           <div ref={raysRef} className="im-hero-divine-rays" aria-hidden="true" />
           <img
             ref={sanctumPhotoRef}
-            src="/assets/ganesha-3d-shrine.jpg"
+            src="/assets/ganesha-3d-shrine.webp"
             alt="3D sculpted Lord Ganesha temple shrine blessing"
             className="im-hero-sanctum-photo"
+            decoding="async"
+            fetchPriority="high"
           />
           <div className="im-hero-sanctum-halo" aria-hidden="true" />
           <div className="im-hero-sanctum-veil" aria-hidden="true" />

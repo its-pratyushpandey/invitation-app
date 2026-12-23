@@ -40,29 +40,12 @@ export const RitualCard = ({ event, index, forceReveal = false }: RitualCardProp
           io.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: "180px 0px 180px 0px" },
+      { threshold: 0.01, rootMargin: "180px 0px" },
     );
     io.observe(el);
 
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        if (check()) {
-          window.removeEventListener("scroll", onScroll);
-          window.removeEventListener("resize", onScroll);
-          io.disconnect();
-        }
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
     return () => {
-      cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
     };
   }, [forceReveal, visible]);
 
@@ -76,9 +59,11 @@ export const RitualCard = ({ event, index, forceReveal = false }: RitualCardProp
       >
         <div className="im-bl-sway-inner">
           <img
-            src="/assets/ritual-card-frame.jpg"
+            src="/assets/ritual-card-frame.webp"
             alt=""
             className="im-bl-frame"
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
           />
           <GaneshaEmblem className="im-bl-watermark" />
